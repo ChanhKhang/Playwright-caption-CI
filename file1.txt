@@ -1,0 +1,87 @@
+// liệt kê các phần tử trên trang
+// logo
+ readonly logo: Locator
+// icon
+readonly icon: Locator
+//các thành phố
+readonly city: Locator
+page: Page
+
+constructor(page: Page){
+    this.page = page
+    this.logo = page. getByAltText('Cyber Logo')
+    //this.logo = page.getByRole('link',{name:'Cybersoft'})
+    this.icon = page.locator('//img[@src="http://sc04.alicdn.com/kf/Hc3e61591078043e09dba7808a6be5d21n.jpg"]')
+   // href^=/rooms/  : tìm tất cả các thẻ a có href bắt đầu bằng /rooms/
+    // VD: /rooms/ho-chi-minh,/rooms/da-nang,/rooms/ha-noi
+    this.city = page.locator('a[href^="/rooms/"]')
+}
+   open = async (): Promise<void> => {
+        await this.page.goto('https://demo5.cybersoft.edu.vn/')
+   }
+
+
+
+   //kiểm tra xuất hiện các menu trên page home
+   checkMenu = async (): Promise<boolean> => {
+    //tạo biến liệt kê các menu
+    const menuList = ['Home','About','Services','Pricing','Contact']
+    let isVisible = false
+    //vì các menu đang dùng thẻ a nên trong hàm getByRole() sẽ dùng role là link
+    for(const menu of menuList){
+        let menuLocator = await this.page.getByRole('link',{name:menu, exact:true})
+        if(await menuLocator.isVisible()){
+            isVisible = true
+   }
+}
+        return isVisible
+}
+
+
+
+
+
+
+
+
+
+
+// test("Kiểm tra xuất hiện logo,icon,các thành phố trên page home", async ({ homePage }) => {
+//     // const homePage = new HomePage(page)
+//     await homePage.open()
+//     const isVisible = await homePage.checkHomePage()
+//     expect(isVisible).toBeTruthy()
+
+// })
+
+// test("Kiểm tra xuất hiện các menu trên page home", async ({ homePage }) => {
+//     // const homePage = new HomePage(page)
+//     await homePage.open()
+//     const isVisible = await homePage.checkMenu()
+//     expect(isVisible).toBeTruthy()
+// });
+
+// test("Kiểm tra xuất hiện h1 trên page home", async ({ homePage }) => {
+//     // const homePage = new HomePage(page)
+//     await homePage.open()
+//     const isVisible = await homePage.checkHeading()
+//     expect(isVisible).toBeTruthy()
+// })
+
+// test("Kiểm tra xuất hiện các thành phố trên page home", async ({ homePage }) => {
+//     await homePage.open()
+//     const isVisible = await homePage.checkcity()
+//     expect(isVisible).toBeTruthy
+// })
+
+// test("Kiểm tra xuất hiện nút Loại nơi ở trên page home", async ({homePage})=>{
+//     await homePage.open()
+//     const isVisible = await homePage.checkHomeButton()
+//     expect(isVisible).toBeTruthy
+// })
+
+// test("Kiểm tra nút search trên trang home page", async({homePage})=>{
+//     await homePage.open()
+//     const isVisible = await homePage.checkSearchBtn()
+//     expect(isVisible).toBeTruthy
+// })

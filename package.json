@@ -1,0 +1,31 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "demo": "npx playwright test  --project=chromium --headed",
+    "home": "npx playwright test home --project=chromium --headed",
+    "report": "npx playwright show-report",
+    "home:menu": "npx playwright test home --headed --project=chromium",
+    "login:chromium": "npx playwright test login --headed --project=chromium",
+    "register:chromium": "npx playwright test register --headed --project=chromium",
+    "rooms:chromium": "npx playwright test rooms --headed --project=chromium" ,
+    "booking-write:chromium": "npx playwright test booking --headed --project=chromium",
+    "booking:chromium": "npx playwright test booking --headed --project=chromium"
+
+
+
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

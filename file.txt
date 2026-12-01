@@ -1,0 +1,175 @@
+getByRole: thẻ <a> => link, name lấy trên giao diện
+thẻ <h1>,<h2>,...<h6> => heading,level :1->6
+nếu dùng xpath cũ => locator
+lấy theo alt của img=>getByAltText()
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>selenium-pom02</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- thêm các version lib trên này-->
+        <!-- các keyword do user tự define -->
+        <selenium.version>4.48.0</selenium.version>
+        <testng.version>7.11.0</testng.version>
+        <webdriver.version>6.3.3</webdriver.version>
+    </properties>
+
+    <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/io.github.bonigarcia/webdrivermanager -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdriver.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.2</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-testng -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>2.32.0</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>21</source>
+                    <target>21  </target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.15.2</version>
+                <configuration>
+                    <reportVersion>2.32.0</reportVersion>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+
+
+
+ //kiểm tra xuất hiện logo,icon,các thành phố trên page home
+   checkHomePage = async (): Promise<boolean> => {
+    let isVisible = false
+    isVisible = await this.logo.isVisible()
+    if(await this.logo.isVisible()){
+        isVisible = true
+   }
+   if(await this.icon.isVisible()){
+    isVisible = true
+   }
+   //vì locator city trả về nhiều element nên cần dùng first() để lấy ra element đầu tiên
+   // =>first() : lấy ra element đầu tiên trong danh sách các element
+   if(await this.city.first().isVisible()){
+    isVisible = true
+   }
+   return isVisible
+   }
+
+
+   checkHeading = async (): Promise<boolean> => {
+    let Heading1 =this.page.getByRole('heading',{name:'Ở bất cứ đâu', level:1,exact:true})
+        if(await Heading1.isVisible()){
+            return true
+        }
+        return false
+   }
+
+
+
+   checkcity = async (): Promise<boolean> => {
+    let isVisible = false
+    //liệt kê các thành phố sau khi lất từ href của thẻ a
+    let cityLocatorList = await this.city.all()
+    for (const city of cityLocatorList){
+        //in thông tin của thành phố : tên thành phố,href của thẻ a
+    let cityName = await city.textContent() //lấy text của thẻ a
+    //VD: <a href="/rooms/ho-chi-minh">Hồ Chí Minh</a> => cityName = "Hồ Chí Minh"
+
+        // liệt kê tất cả các attribute của thẻ a
+        let cityAttributes = await city.evaluate((el =>el.getAttributeNames()))
+        console.log(`Tên thành phố: ${cityName}, href: ${cityAttributes}`)
+
+    let cityHref = await city.getAttribute('href')//lấy href của thẻ a
+    //VD: <a href="/rooms/ho-chi-minh">Hồ Chí Minh</a> => cityHref = "/rooms/ho-chi-minh"
+    console.log(`Tên thành phố: ${cityName}, href: ${cityHref}`)
+}
+    return true
+   }
+
+   //check các nút: Loại nơi ở,Giá, Đặt ngay có trên Pagehome
+   checkHomeButton = async (): Promise<boolean> =>{
+    let isVisible = false
+    //tìm nút "loại nơi ở"
+    let LoainoioBtn = this.page.getByRole('button',{name:"Loại nơi ở"})
+    if(await LoainoioBtn.isVisible()){
+        isVisible = true
+    }
+    return isVisible
+   }
+
+   checkSearchBtn = async(): Promise<boolean>=>{
+    let isVisible = false
+    //vì nút search đang dùng dạn'g div,nhưng có thể svg bên trong
+    // getByRole => img, name => "Search"(lấy từ thẻ svg)
+    // nếu thấy role='img' và aria-lable="search"
+    let themkhachBtn = this.page.locator('p', { hasText: 'Thêm khách' })
+        if(await themkhachBtn.isVisible()){
+            isVisible =true
+        }
+
+        //click vào nút search => tìm 2 nút + và -
+        await themkhachBtn.click()
+        // khi click vào sẽ xuất hiện dropdown trong đó chưa 2 nút + và -
+        let PlusBtn = this.page.getByRole('button',{name:"+"})
+        let minusBtn = this.page.getByRole('button',{name:"-"})
+        if(await PlusBtn.isVisible() && await minusBtn.isVisible()){
+            isVisible = true
+        }
+        return isVisible
+   }
