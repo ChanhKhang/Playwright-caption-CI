@@ -23,14 +23,17 @@ test('[ROOM-01] Mở đúng phòng đã chọn từ danh sách', async ({ page, 
   await test.step('Mở danh sách phòng Hồ Chí Minh', async () => {
     await homePage.open();
     await homePage.openFeaturedDestination(room.locationShortcut);
+    await page.waitForTimeout(2000);
   });
   await test.step('Chọn phòng theo tên trong bộ dữ liệu', async () => {
     await rooms.openRoom(room.path, room.title);
+    await page.waitForTimeout(2000);
   });
   await test.step('Kiểm tra tên phòng và nút đặt phòng', async () => {
     await expect(page).toHaveURL(new RegExp(`${room.path}$`));
     await expect(detail.title(room.title)).toBeVisible();
     await expect(detail.bookingButton).toBeVisible();
+    await page.waitForTimeout(2000);
   });
 });
 

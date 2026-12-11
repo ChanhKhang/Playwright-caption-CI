@@ -10,12 +10,11 @@
     "home:menu": "npx playwright test home --headed --project=chromium",
     "login:chromium": "npx playwright test login --headed --project=chromium",
     "register:chromium": "npx playwright test register --headed --project=chromium",
-    "rooms:chromium": "npx playwright test rooms --headed --project=chromium" ,
+    "rooms:chromium": "npx playwright test rooms --headed --project=chromium",
     "booking-write:chromium": "npx playwright test booking --headed --project=chromium",
-    "booking:chromium": "npx playwright test booking --headed --project=chromium"
-
-
-
+    "booking:chromium": "npx playwright test booking --headed --project=chromium",
+    "test": "npx playwright test --project=chromium",
+    "allure:report": "allure generate allure-results --clean -o allure-report && allure open allure-report && allure open allure-report"
   },
   "keywords": [],
   "author": "",
@@ -23,9 +22,12 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0"
   },
   "dependencies": {
+    "allure-js-commons": "^3.16.0",
     "dotenv": "^18.0.10"
   }
 }

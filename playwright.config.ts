@@ -23,9 +23,16 @@ export default defineConfig({
   use: {
         baseURL: process.env.BASE_URL,
         browserName: browser,
-        headless: process.env.HEADLESS === 'true',
+        // headless: process.env.HEADLESS === 'true',
+         trace: 'on-first-retry',
+        headless:true,
+         screenshot: "only-on-failure",
+        video: "retain-on-failure",
     },
   testDir: './tests',
+  timeout: Number(process.env.TEST_TIMEOUT_MS ?? 60000),
+  expect: {
+    timeout: Number(process.env.EXPECT_TIMEOUT_MS ?? 15000)},
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -35,15 +42,24 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter:[ ['html',{open: "never"}],
+  [
+    "allure-playwright",
+    {
+    resultsDir: "allure-results", //thư mục chứa kết quả test
+    detail:true,//hiển thị chi tiết kết quả test
+    suiteTitle:true,//hiển thị tên suite test
+    },
+  ],
+],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  // use: {
+  //  use: {
   //   /* Base URL to use in actions like `await page.goto('')`. */
   //   // baseURL: 'http://localhost:3000',
 
   //   /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-  //   trace: 'on-first-retry',
-  // },
+    
+  //  },
 
   /* Configure projects for major browsers */
   projects: [
